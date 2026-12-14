@@ -13,9 +13,10 @@
 #################################################################
 sato: a owl:Ontology ;
     rdfs:label     "SATO Application Ontology Extension"@en ;
-    rdfs:comment   "A lightweight application-ontology extension formalizing the computation concepts (Definition, Task), purpose-defined spatial regions (Zone), and relationships (hasKind, isDefinedBy, requires, hasDeployment, hasZone) that are absent from SAREF, for use in the SATO Building Knowledge Model. It reuses and specializes SAREF, SAREF4BLDG and SAREF4SYST wherever those vocabularies already provide the needed semantics."@en ;
+    rdfs:comment   "A lightweight application-ontology extension formalizing the computation concepts (Definition, Task), purpose-defined spatial regions (Zone), and relationships (hasKind, isDefinedBy, requires, hasDeployment, hasZone, hasSystem), including building infrastructure associations that are absent from SAREF, for use in the SATO Building Knowledge Model. It reuses and specializes SAREF, SAREF4BLDG and SAREF4SYST wherever those vocabularies already provide the needed semantics."@en ;
     owl:imports    <https://saref.etsi.org/core/>,
-                   <https://saref.etsi.org/saref4bldg/> ;
+                   <https://saref.etsi.org/saref4bldg/>,
+                   <https://saref.etsi.org/saref4syst/> ;
     owl:versionIRI <https://miracle-labmirx.github.io/sato-ontology/sato.ttl> ;
     dcterms:created "2025-01-01"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
@@ -58,6 +59,24 @@ sato:isZoneOf a owl:ObjectProperty ;
     rdfs:range    s4bldg:BuildingSpace ;
     rdfs:subPropertyOf s4bldg:isSpaceOf ;
     owl:inverseOf sato:hasZone .
+
+#################################################################
+#    hasSystem / isSystemOf - building infrastructure association
+#    Independent of physical containment and system composition.
+#################################################################
+sato:hasSystem a owl:ObjectProperty ;
+    rdfs:label    "has system"@en ;
+    rdfs:comment  "Relates a building to a system associated with its infrastructure. This association does not imply physical containment, ownership, or exclusive association with one building."@en ;
+    rdfs:domain   s4bldg:Building ;
+    rdfs:range    s4syst:System ;
+    owl:inverseOf sato:isSystemOf .
+
+sato:isSystemOf a owl:ObjectProperty ;
+    rdfs:label    "is system of"@en ;
+    rdfs:comment  "Relates a system to a building with whose infrastructure it is associated. Inverse of sato:hasSystem; physical containment is not implied."@en ;
+    rdfs:domain   s4syst:System ;
+    rdfs:range    s4bldg:Building ;
+    owl:inverseOf sato:hasSystem .
 
 #################################################################
 #    hasKind / isKindOf  - generic classification

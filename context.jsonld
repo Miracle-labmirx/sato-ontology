@@ -8,9 +8,11 @@
         "sato": "https://miracle-labmirx.github.io/sato-ontology/sato.ttl#",
         "saref": "https://saref.etsi.org/core/",
         "s4bldg": "https://saref.etsi.org/saref4bldg/",
+        "s4syst": "https://saref.etsi.org/saref4syst/",
 
         "Definition": "sato:Definition",
         "Task": "sato:Task",
+        "System": "s4syst:System",
 
         "hasKind": { "@id": "sato:hasKind", "@type": "@id" },
         "isKindOf": { "@id": "sato:isKindOf", "@type": "@id" },
@@ -20,6 +22,8 @@
         "isRequirementOf": { "@id": "sato:isRequirementOf", "@type": "@id" },
         "isDeployedAt": { "@id": "sato:isDeployedAt", "@type": "@id" },
         "hasDeployment": { "@id": "sato:hasDeployment", "@type": "@id" },
+        "hasSystem": { "@id": "sato:hasSystem", "@type": "@id" },
+        "isSystemOf": { "@id": "sato:isSystemOf", "@type": "@id" },
 
         "hasDeviceKind": { "@id": "saref:hasDeviceKind", "@type": "@id" },
         "hasSpace": { "@id": "s4bldg:hasSpace", "@type": "@id" },
