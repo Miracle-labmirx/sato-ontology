@@ -7,6 +7,7 @@
         "schema": "https://schema.org/",
         "sato": "https://miracle-labmirx.github.io/sato-ontology/sato.ttl#",
         "saref": "https://saref.etsi.org/core/",
+        "s4bldg": "https://saref.etsi.org/saref4bldg/",
 
         "Definition": "sato:Definition",
         "Task": "sato:Task",
@@ -21,6 +22,10 @@
         "hasDeployment": { "@id": "sato:hasDeployment", "@type": "@id" },
 
         "hasDeviceKind": { "@id": "saref:hasDeviceKind", "@type": "@id" },
+        "hasSpace": { "@id": "s4bldg:hasSpace", "@type": "@id" },
+        "isSpaceOf": { "@id": "s4bldg:isSpaceOf", "@type": "@id" },
+        "hasZone": { "@id": "sato:hasZone", "@type": "@id" },
+        "isZoneOf": { "@id": "sato:isZoneOf", "@type": "@id" },
 
         "TemperatureSensor": "fiware:TemperatureSensor",
         "address": "fiware:address",
@@ -95,7 +100,7 @@
         "Window": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#Window",
         "windowsInRoom": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#windowsInRoom",
         "withinBuilding": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#withinBuilding",
-        "Zone": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#Zone",
+        "Zone": "sato:Zone",
         "zoneColor": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#zoneColor",
         "HasFloors": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#HasFloors",
         "HasZones": "https://raw.githubusercontent.com/SAMSGBLab/iotspaces-DataModels/main/Building/type-definitions.json#HasZones",

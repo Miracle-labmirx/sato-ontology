@@ -13,8 +13,9 @@
 #################################################################
 sato: a owl:Ontology ;
     rdfs:label     "SATO Application Ontology Extension"@en ;
-    rdfs:comment   "A lightweight application-ontology extension formalizing the computation concepts (Definition, Task) and relationships (hasKind, isDefinedBy, requires, hasDeployment) that are absent from SAREF, for use in the SATO Building Knowledge Model. It reuses and specializes SAREF, SAREF4BLDG and SAREF4SYST wherever those vocabularies already provide the needed semantics."@en ;
-    owl:imports    <https://saref.etsi.org/core/> ;
+    rdfs:comment   "A lightweight application-ontology extension formalizing the computation concepts (Definition, Task), purpose-defined spatial regions (Zone), and relationships (hasKind, isDefinedBy, requires, hasDeployment, hasZone) that are absent from SAREF, for use in the SATO Building Knowledge Model. It reuses and specializes SAREF, SAREF4BLDG and SAREF4SYST wherever those vocabularies already provide the needed semantics."@en ;
+    owl:imports    <https://saref.etsi.org/core/>,
+                   <https://saref.etsi.org/saref4bldg/> ;
     owl:versionIRI <https://miracle-labmirx.github.io/sato-ontology/sato.ttl> ;
     dcterms:created "2025-01-01"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
@@ -29,6 +30,34 @@ sato:Definition a owl:Class ;
 sato:Task a owl:Class ;
     rdfs:label   "Task"@en ;
     rdfs:comment "A Definition that has been operationalised and instantiated: a concrete, running computation (e.g. a virtual sensor, assessment, KPI, service, or model execution) that produces results from data. Distinct from saref:Task, which denotes a device design goal."@en .
+
+sato:Zone a owl:Class ;
+    rdfs:subClassOf s4bldg:BuildingSpace ;
+    rdfs:label   "Zone"@en ;
+    rdfs:comment "A purpose-defined spatial region used as the scope of one or more tasks, such as thermal or energy analysis. It may encompass multiple spaces, occupy part of a space, or contain other zones. Its boundaries need not coincide with physical partitions. Zones may overlap and need not have explicit geometry."@en .
+
+#################################################################
+#    Spatial zones
+#    Zone -> Space: reuse s4bldg:hasSpace / s4bldg:isSpaceOf.
+#    Space or Zone -> Zone: use hasZone / isZoneOf.
+#    hasSpace is transitive in SAREF4BLDG; hasZone denotes a
+#    zone-specific link and is not itself declared transitive.
+#################################################################
+sato:hasZone a owl:ObjectProperty ;
+    rdfs:label    "has zone"@en ;
+    rdfs:comment  "Relates a building space, including a zone, to a zone within its spatial extent. Inverse of sato:isZoneOf."@en ;
+    rdfs:domain   s4bldg:BuildingSpace ;
+    rdfs:range    sato:Zone ;
+    rdfs:subPropertyOf s4bldg:hasSpace ;
+    owl:inverseOf sato:isZoneOf .
+
+sato:isZoneOf a owl:ObjectProperty ;
+    rdfs:label    "is zone of"@en ;
+    rdfs:comment  "Relates a zone to the building space or larger zone within which it lies. Inverse of sato:hasZone."@en ;
+    rdfs:domain   sato:Zone ;
+    rdfs:range    s4bldg:BuildingSpace ;
+    rdfs:subPropertyOf s4bldg:isSpaceOf ;
+    owl:inverseOf sato:hasZone .
 
 #################################################################
 #    hasKind / isKindOf  - generic classification
